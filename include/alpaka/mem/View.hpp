@@ -70,12 +70,12 @@ namespace alpaka
     /** @brief Create a view of @p any using an explicitly chosen API.
      *
      * Data, extents, pitches, and alignment are obtained from @p any. The view
-     * refers to the same data and does not own the data. The @p api is derived from @p anyWithApi.
+     * refers to the same data and does not own the data.
      */
-    inline constexpr auto makeView(alpaka::concepts::Api auto&& anyWithApi, auto&& any)
+    inline constexpr auto makeView(alpaka::concepts::Api auto const api, auto&& any)
     {
         return View{
-            internal::getApi(ALPAKA_FORWARD(anyWithApi)),
+            api,
             /* Do not forward any here, as it may be reused afterward.
              * If an argument is a rvalue, forwarding it to a consuming function
              * could leave it in a moved-from state.
